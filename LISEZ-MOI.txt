@@ -1,0 +1,33 @@
+INSTALLATION
+1. Arrête le site et le serveur. Fais une copie complète de ton dossier projet.
+2. Copie les fichiers de ce dossier dans ton projet, aux mêmes emplacements, et remplace les anciens.
+   Si tu as modifié un de ces fichiers depuis l'envoi, compare avant de remplacer.
+3. Fichiers qui commencent par un point (.gitignore, .env.example) : ils peuvent être cachés.
+   Ton .env n'est pas touché.
+4. Dans .env, utilise les noms indiqués dans .env.example.
+   Pour créer SESSION_SECRET :
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+5. Vérifie le code : npm run build
+6. Lance "npm run server", puis dans un second terminal "npm run dev".
+
+VÉRIFIER GIT
+   git ls-files server/data .env
+Si rien ne s'affiche, ces fichiers ne sont pas suivis. Sinon, ne pousse rien et demande de l'aide.
+
+FICHIERS
+.env.example
+.gitignore
+index.html
+server/index.js
+server/localTts.js
+server/tts.js
+src/App.tsx
+src/components/AuthPage.tsx
+src/components/CreateFlow.tsx
+src/components/TimelineEditor.tsx
+src/components/steps/FormatStep.tsx
+src/components/steps/ScriptStep.tsx
+src/components/steps/TypeStep.tsx
+src/components/steps/VoiceStep.tsx
+src/types.ts
+vite.config.ts

@@ -1,0 +1,124 @@
+/* ---------- Effets d'accroche (hooks) ---------- */
+.hk { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.hk-title { margin: 0 0 6px; color: #d8dbf0; font-weight: 700; font-size: 15px; }
+.hk-help { margin: 0 0 12px; color: #a5a8c0; font-size: 13px; line-height: 1.5; }
+
+.hk-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 12px;
+  background: rgba(10, 12, 26, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+.hk-word {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e5e7f5;
+  font-size: 14px;
+  cursor: pointer;
+}
+.hk-word.has { border-color: rgba(255, 122, 61, 0.8); background: rgba(255, 122, 61, 0.14); }
+.hk-word.on { border-color: rgba(160, 135, 255, 0.95); background: rgba(118, 90, 240, 0.35); }
+
+.hk-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(160, 135, 255, 0.5);
+  background: rgba(118, 90, 240, 0.08);
+}
+.hk-settings { display: flex; flex-direction: column; gap: 10px; }
+.hk-picked { margin: 0; color: #d8dbf0; }
+.hk-label { display: grid; gap: 6px; margin: 4px 0 0; color: #cfd2e6; font-size: 13px; font-weight: 700; }
+.hk-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.hk-choices button,
+.hk-file,
+.hk-add {
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d8dbf0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hk-choices button.on { background: rgba(118, 90, 240, 0.35); border-color: rgba(160, 135, 255, 0.95); color: #fff; }
+.hk-add { align-self: flex-start; background: linear-gradient(135deg, #7c5cf5, #35d6b0); border: 0; color: #fff; font-weight: 800; }
+.hk-cut { background: linear-gradient(135deg, #ff7a3d, #ff5c8a) !important; border: 0 !important; color: #fff !important; }
+.hk-remove { color: #ff8f8f !important; }
+.hk-file { display: inline-block; align-self: flex-start; }
+.hk-file input { display: none; }
+.hk-image { display: flex; flex-direction: column; gap: 8px; }
+.hk-busy { margin: 0; color: #f5c542; font-size: 13px; }
+
+/* Aperçu de l'effet */
+.hk-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.04) 75%) 0 0 / 22px 22px,
+    linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.04) 75%) 11px 11px / 22px 22px,
+    linear-gradient(160deg, #191c2c, #0a0b14);
+}
+.hk-stage.vertical { max-width: 240px; aspect-ratio: 9 / 16; }
+.hk-stage.wide { aspect-ratio: 16 / 9; }
+.hk-sub { position: absolute; bottom: 22%; color: #fff; font-weight: 800; font-size: 13px; text-shadow: 0 2px 4px #000; opacity: 0.85; }
+
+.hk-anim { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 30%; }
+.hk-big {
+  display: inline-block;
+  max-width: 92%;
+  color: var(--hk-color);
+  font-weight: 900;
+  font-size: clamp(18px, 3.2vw, 34px);
+  text-align: center;
+  -webkit-text-stroke: 1.5px #000;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #000;
+}
+.hk-img { max-width: 78%; max-height: 52%; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)); }
+.hk-empty { color: #8f93ab; font-size: 13px; }
+.hk-flash { position: absolute; inset: 0; background: #fff; animation: hk-flash 0.25s ease-out both; pointer-events: none; }
+
+.fx-boom .hk-big:not(:has(.hk-letter)),
+.fx-boom .hk-img { animation: hk-boom 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.fx-soft .hk-big:not(:has(.hk-letter)),
+.fx-soft .hk-img { animation: hk-soft 1.6s ease-out both; }
+.hk-letter { display: inline-block; opacity: 0; }
+.fx-boom .hk-letter { animation: hk-letter-boom 0.2s ease-out both; }
+.fx-soft .hk-letter { animation: hk-letter-soft 0.3s ease-out both; }
+
+@keyframes hk-flash { from { opacity: 0.66; } to { opacity: 0; } }
+@keyframes hk-boom {
+  0% { transform: scale(0.2) rotate(-6deg); }
+  20% { transform: scale(1.4) rotate(4deg); }
+  40% { transform: scale(1) rotate(0); }
+  100% { transform: scale(1); }
+}
+@keyframes hk-soft {
+  0% { opacity: 0; transform: scale(0.75); }
+  30% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1.24); }
+}
+@keyframes hk-letter-boom { 0% { opacity: 0; transform: scale(1); } 1% { opacity: 1; transform: scale(1); } 45% { opacity: 1; transform: scale(1.75); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes hk-letter-soft { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-anim * { animation-duration: 0.01ms !important; }
+}

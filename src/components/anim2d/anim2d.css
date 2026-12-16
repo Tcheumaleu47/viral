@@ -1,0 +1,185 @@
+/* ================= Projet « Animation vectorielle 2D » ================= */
+.a2 { max-width: 1240px; margin: 0 auto; padding: 8px 4px 40px; color: #e6e8f5; }
+.a2 button { width: auto; margin: 0; flex: 0 0 auto; cursor: pointer; font: inherit; }
+.a2 button:disabled { opacity: 0.4; cursor: not-allowed; }
+.a2 input,
+.a2 textarea {
+  font: inherit;
+  color: #e6e8f5;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 0;
+  box-sizing: border-box;
+}
+.a2 textarea { width: 100%; resize: vertical; line-height: 1.45; }
+.a2 input[type="checkbox"] { width: 16px; height: 16px; padding: 0; accent-color: #35d6b0; }
+.a2-back {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6e8f5;
+  padding: 7px 13px;
+  border-radius: 10px;
+  margin-bottom: 14px !important;
+}
+.a2-head { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+.a2-head h2 { margin: 0; font-size: 24px; }
+.a2-head p { margin: 4px 0 0; color: #a9acc4; }
+.a2-num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #7c5cf5, #35d6b0);
+  color: #fff;
+}
+.a2-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; align-items: start; }
+.a2-right { position: sticky; top: 14px; }
+.a2-card {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 14px;
+}
+.a2-card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 16px; }
+.a2-card h3 > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(124, 92, 245, 0.25);
+  color: #c7b8ff;
+  font-size: 13px;
+}
+.a2-card h3 small { margin-left: auto; color: #8e91aa; font-weight: 500; font-size: 13px; }
+.a2-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; color: #b9bcd2; font-size: 13px; }
+.a2-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; }
+.a2-row > span { min-width: 120px; color: #b9bcd2; }
+.a2-row button {
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6e8f5;
+}
+.a2-row button.on { border-color: #35d6b0; color: #35d6b0; background: rgba(53, 214, 176, 0.08); }
+.a2-row small { color: #8e91aa; }
+.a2-row input[type="number"] { width: 64px; padding: 4px 7px; margin: 0 4px; }
+.a2 .a2-paper { width: 26px; height: 26px; padding: 0; border-radius: 8px; border: 2px solid rgba(255, 255, 255, 0.2); }
+.a2 .a2-paper.on { border-color: #35d6b0; box-shadow: 0 0 0 2px rgba(53, 214, 176, 0.35); }
+.a2 .a2-primary { border: 0; background: linear-gradient(135deg, #7c5cf5, #35d6b0); color: #fff; font-weight: 800; padding: 9px 15px; }
+.a2 .a2-primary.small { padding: 6px 12px; }
+.a2 .a2-del { color: #ff7a8a; }
+.a2-empty { color: #8e91aa; margin: 0 0 10px; }
+.a2-scenes { display: flex; flex-direction: column; gap: 10px; }
+.a2-scene {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.15);
+  transition: border-color 0.2s;
+}
+.a2-scene.live { border-color: rgba(53, 214, 176, 0.6); }
+.a2 .a2-thumb-btn { padding: 0; border: 0; background: none; flex: 0 0 auto; align-self: flex-start; }
+.a2-thumb { height: 120px; width: auto; border-radius: 8px; overflow: hidden; background: #fff; }
+.a2-thumb svg { display: block; }
+.a2-scene-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.a2-scene-info .a2-row { margin-top: 0; }
+.a2-add {
+  margin-top: 10px !important;
+  width: 100% !important;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #c7b8ff;
+}
+.a2-screen {
+  display: grid;
+  place-items: center;
+  max-height: 60vh;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background: repeating-conic-gradient(#262838 0 25%, #1c1e2c 0 50%) 0 0 / 18px 18px;
+  color: #8e91aa;
+}
+.a2-svg { width: 100%; height: 100%; }
+.a2-svg svg { display: block; }
+.a2-bar {
+  position: relative;
+  height: 10px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+}
+.a2-bar b { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #7c5cf5, #35d6b0); border-radius: 999px; }
+.a2-bar i { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255, 255, 255, 0.5); z-index: 1; }
+.a2 .a2-play { width: 42px; height: 36px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #7c5cf5, #35d6b0); color: #fff; }
+.a2-time { font-variant-numeric: tabular-nums; font-weight: 800; }
+.a2-check { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.a2 .a2-export {
+  width: 100% !important;
+  margin-top: 14px !important;
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff3b5c, #ff9a3c);
+  color: #fff;
+  font-weight: 900;
+  font-size: 15px;
+}
+.a2-note { display: block; margin-top: 6px; color: #8e91aa; font-size: 12px; }
+.a2-notice { padding: 10px 12px; border-radius: 12px; background: rgba(255, 179, 71, 0.1); border: 1px solid rgba(255, 179, 71, 0.35); color: #ffd39a; font-size: 13px; }
+.a2-notice.ok { background: rgba(53, 214, 176, 0.1); border-color: rgba(53, 214, 176, 0.35); color: #9ff0d9; }
+
+@media (max-width: 980px) {
+  .a2-grid { grid-template-columns: 1fr; }
+  .a2-right { position: static; }
+}
+
+/* ---------- Partie 2 : voix, musique, caméra, dessins ---------- */
+.a2 select {
+  font: inherit;
+  font-size: 13px;
+  color: #e6e8f5;
+  background: #171925;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 5px 8px;
+  margin: 0;
+  width: auto;
+  max-width: 100%;
+}
+.a2 input[type="range"] { flex: 1; min-width: 120px; padding: 0; border: 0; background: none; accent-color: #7c5cf5; }
+.a2-card > .a2-check { display: flex; margin-top: 10px; font-size: 13px; color: #b9bcd2; }
+.a2-voice-ok { margin-left: 6px; font-style: normal; font-size: 12px; font-weight: 600; color: #35d6b0; }
+.a2-music { color: #e6e8f5 !important; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.a2-upload {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  color: #c7b8ff;
+  cursor: pointer;
+}
+.a2-scene-info .a2-row label { display: inline-flex; align-items: center; gap: 4px; }
+.a2-assets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  gap: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.a2 .a2-assets button { padding: 4px; border-radius: 10px; border: 1px solid transparent; background: #f6f3ea; }
+.a2 .a2-assets button:hover { border-color: #35d6b0; }
+.a2-assets svg { display: block; width: 100%; height: 44px; }

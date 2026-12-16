@@ -1,0 +1,166 @@
+/* MEDIAS */
+
+.media-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 30px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px dashed rgba(139, 108, 247, 0.5);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.media-drop > span {
+  font-size: 34px;
+}
+
+.media-drop p {
+  color: #9fa3ba;
+  font-size: 14px;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.media-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+}
+
+.media-tile img,
+.media-tile video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.media-tile figcaption {
+  padding: 8px 10px;
+  overflow: hidden;
+  color: #c3c6da;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-tile button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  background: rgba(163, 61, 90, 0.9);
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* MONTAGE */
+
+.montage-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.montage-preview .phone-preview {
+  margin: 0 auto;
+}
+
+.montage-side h3 {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.montage-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.montage-thumbs button {
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.montage-thumbs button.selected {
+  border-color: #8b6cf7;
+}
+
+.montage-thumbs img,
+.montage-thumbs video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.montage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* MESSAGES ET NAVIGATION */
+
+.wizard-notice {
+  margin-top: 22px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.wizard-notice.ok {
+  background: rgba(53, 214, 176, 0.12);
+  border: 1px solid rgba(53, 214, 176, 0.45);
+  color: #6fe7c8;
+}
+
+.wizard-notice.warn {
+  background: rgba(255, 196, 107, 0.1);
+  border: 1px solid rgba(255, 196, 107, 0.4);
+  color: #ffc46b;
+}
+
+.wizard-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.wizard-restart {
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  color: #c3c6da;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .step-fields,
+  .mode-cards,
+  .montage-layout {
+    grid-template-columns: 1fr;
+  }
+}

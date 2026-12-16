@@ -1,0 +1,33 @@
+INSTALLATION (ce zip contient aussi toutes les corrections précédentes)
+1. Arrête le site et le serveur (Ctrl+C), puis sauvegarde ton dossier projet.
+2. Copie LE CONTENU de ce dossier dans ~/viral. Choisis "Fusionner" pour les dossiers
+   et "Remplacer" pour les fichiers. Ne remplace jamais src ou server en entier.
+   Fichiers cachés : Ctrl+H. Ton .env n'est pas touché.
+3. npm run build
+4. npm run server   (et dans un second terminal : npm run dev)
+
+SONS DU SITE : place tes fichiers .mp3 .wav .ogg .m4a dans server/assets/music/
+
+FICHIERS
+.env.example
+.gitignore
+index.html
+server/assets/music/LISEZ-MOI.txt
+server/index.js
+server/localTts.js
+server/story.js
+server/tts.js
+src/App.tsx
+src/components/AuthPage.tsx
+src/components/CreateFlow.tsx
+src/components/TimelineEditor.tsx
+src/components/steps/FormatStep.tsx
+src/components/steps/ScriptStep.tsx
+src/components/steps/TypeStep.tsx
+src/components/steps/VoiceStep.tsx
+src/components/story/StoryPreview.tsx
+src/components/story/StoryStudio.tsx
+src/components/story/settings.ts
+src/components/story/story.css
+src/types.ts
+vite.config.ts

@@ -1,0 +1,130 @@
+/* ================= ⚔️ Combat animé ================= */
+.fs { max-width: 1320px; margin: 0 auto; padding: 8px 4px 48px; color: #e8e9f4; }
+.fs button { width: auto; margin: 0; flex: 0 0 auto; cursor: pointer; font: inherit; color: inherit; }
+.fs button:disabled { opacity: 0.4; cursor: not-allowed; }
+.fs input[type="text"], .fs input:not([type]), .fs select {
+  font: inherit; color: #e8e9f4; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px; padding: 7px 10px; margin: 0; width: auto; box-sizing: border-box;
+}
+.fs input[type="color"] { width: 32px; height: 26px; padding: 0; margin: 0; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; background: none; cursor: pointer; }
+.fs input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: #ff5a5f; }
+.fs input[type="range"] { flex: 1; min-width: 120px; margin: 0; padding: 0; accent-color: #ff5a5f; background: none; border: 0; }
+
+.fs-back { border: 1px solid rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.04); padding: 7px 13px; border-radius: 10px; margin-bottom: 14px !important; }
+.fs-head { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+.fs-head h2 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+.fs-head p { margin: 4px 0 0; color: #a9acc4; }
+.fs-logo { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; font-size: 24px; background: linear-gradient(135deg, #ff3b5c, #ff9a3c); box-shadow: 0 10px 30px rgba(255, 70, 80, 0.35); }
+
+.fs-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+.fs-right { position: sticky; top: 14px; }
+.fs-card { padding: 18px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.08); background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02)); margin-bottom: 16px; }
+.fs-card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 17px; }
+.fs-card h3 b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; background: rgba(255, 90, 95, 0.18); color: #ff8a8f; font-size: 13px; }
+.fs-card h3 small { margin-left: auto; color: #8e91aa; font-weight: 500; font-size: 12.5px; }
+.fs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; }
+.fs-row > span { min-width: 92px; color: #b9bcd2; }
+.fs-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fs-chips button, .fs-seg button {
+  padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.13); background: rgba(255, 255, 255, 0.04); font-size: 12.5px;
+}
+.fs-chips button.on, .fs-seg button.on { border-color: #ff5a5f; background: rgba(255, 90, 95, 0.16); color: #ffd1d3; }
+.fs-seg { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, 0.25); }
+.fs-seg button { border-color: transparent; background: transparent; }
+.fs-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; margin-right: 10px; }
+.fs-link { border: 1px solid rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.04); padding: 6px 11px; border-radius: 10px; font-size: 12.5px; }
+.fs-link.danger { color: #ff8a8f !important; }
+.fs-empty { color: #8e91aa; margin: 6px 0; }
+
+/* Combattants */
+.fs-versus { display: grid; grid-template-columns: 1fr 44px 1fr; gap: 10px; align-items: stretch; }
+.fs-vs { align-self: center; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-weight: 900; font-style: italic; background: linear-gradient(135deg, #ff3b5c, #ff9a3c); box-shadow: 0 0 0 4px rgba(255, 90, 95, 0.18); }
+.fs-fighter { padding: 12px; border-radius: 16px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 0; }
+.fs-fighter-top { display: flex; gap: 10px; align-items: center; }
+.fs-avatar { width: 92px; height: 112px; flex: 0 0 auto; border-radius: 14px; background: radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02) 70%); }
+.fs-avatar svg { width: 100%; height: 100%; display: block; }
+.fs-fighter-main { display: flex; flex-direction: column; gap: 7px; min-width: 0; flex: 1; }
+.fs-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #8e91aa; }
+.fs-name { font-weight: 800 !important; font-size: 16px !important; width: 100% !important; }
+.fs-presets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.fs-presets button { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px 4px 5px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03); font-size: 12px; }
+.fs-presets button span { width: 14px; height: 14px; border-radius: 50%; }
+.fs-presets button:hover { border-color: rgba(255, 255, 255, 0.35); }
+.fs-colors { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.fs-colors label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #a9acc4; }
+.fs-cape { display: inline-flex; align-items: center; gap: 5px; height: 26px; }
+.fs-skins { display: flex; gap: 5px; }
+.fs-skins button { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.15); }
+.fs-skins button.on { border-color: #ff5a5f; }
+.fs-fighter .fs-row > span { min-width: 68px; }
+
+/* Décors */
+.fs-arenas { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.fs-arena { position: relative; padding: 0 !important; border-radius: 14px; border: 2px solid transparent; background: rgba(0, 0, 0, 0.25); overflow: hidden; text-align: left; }
+.fs-arena-img svg { display: block; width: 100%; height: auto; }
+.fs-arena > span { display: block; padding: 7px 9px; font-size: 12.5px; font-weight: 600; }
+.fs-arena.on { border-color: #ff5a5f; }
+.fs-arena em { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #ff5a5f; font-style: normal; font-weight: 800; font-size: 12px; }
+.fs-arena.auto { cursor: default; opacity: 0.75; }
+.fs-arena i { position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); font-style: normal; font-size: 10.5px; }
+
+/* Combat */
+.fs-generator { padding: 12px 14px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(255, 59, 92, 0.12), rgba(255, 154, 60, 0.08)); border: 1px solid rgba(255, 120, 100, 0.25); }
+.fs-big { margin-top: 12px !important; width: 100% !important; padding: 12px; border: 0; border-radius: 14px; font-weight: 900 !important; font-size: 15px !important; background: linear-gradient(135deg, #ff3b5c, #ff9a3c); color: #fff !important; box-shadow: 0 10px 26px rgba(255, 70, 80, 0.3); }
+.fs-big:hover { filter: brightness(1.08); }
+.fs-plan { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; margin-top: 14px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
+.fs-step { display: flex; align-items: center; gap: 7px; padding: 6px 7px; border-radius: 12px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.06); cursor: pointer; font-size: 12.5px; }
+.fs-step:hover { border-color: rgba(255, 255, 255, 0.22); }
+.fs-step.live { border-color: #ff5a5f; background: rgba(255, 90, 95, 0.12); }
+.fs-num { width: 18px; text-align: right; color: #7d8099; font-variant-numeric: tabular-nums; font-size: 11px; }
+.fs-who { width: 24px; height: 24px; padding: 0 !important; border-radius: 50%; border: 2px solid; color: #fff !important; font-weight: 900; font-size: 11px !important; text-shadow: 0 1px 2px #000; }
+.fs-act { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fs-step-tools { display: flex; gap: 2px; opacity: 0.55; }
+.fs-step:hover .fs-step-tools { opacity: 1; }
+.fs-step-tools button { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 6px; background: rgba(255, 255, 255, 0.07); font-size: 11px; }
+.fs-palette { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.fs-actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; margin-top: 10px; }
+.fs-actions button { display: flex; align-items: center; gap: 6px; padding: 8px 9px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.035); font-size: 12.5px; text-align: left; }
+.fs-actions button span { font-size: 15px; }
+.fs-actions button:hover { border-color: #ff5a5f; background: rgba(255, 90, 95, 0.1); }
+.fs-actions button.off { opacity: 0.45; }
+
+/* Habillage */
+.fs-title-input { flex: 1; min-width: 180px; font-weight: 700 !important; }
+.fs-music { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-upload { padding: 6px 12px; border-radius: 10px; border: 1px dashed rgba(255, 255, 255, 0.25); color: #ffb3b6; cursor: pointer; font-size: 12.5px; }
+
+/* Téléphone */
+.fs-phone { position: relative; width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden; background: #000; box-shadow: 0 0 0 8px #111218, 0 0 0 9px #2a2c3a, 0 24px 60px rgba(0, 0, 0, 0.6); }
+.fs-phone-bg { position: absolute; inset: 0; display: grid; place-items: center; filter: blur(12px) brightness(0.85); }
+.fs-phone-bg svg, .fs-phone-scene svg { display: block; width: 100%; height: auto; }
+.fs-phone-box { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); }
+.fs-phone-scene { width: 100%; height: 100%; }
+.fs-phone-title { position: absolute; bottom: 100%; left: 0; right: 0; padding: 0 8px 4px; text-align: center; font: 800 19px/1.15 Arial, Helvetica, sans-serif; color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill; }
+.fs-bar { position: relative; height: 10px; max-width: 340px; margin: 16px auto 0; border-radius: 999px; background: rgba(255, 255, 255, 0.08); cursor: pointer; overflow: hidden; }
+.fs-bar b { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #ff3b5c, #ff9a3c); border-radius: 999px; }
+.fs-bar i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.35); z-index: 1; }
+.fs-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; font-variant-numeric: tabular-nums; font-weight: 700; }
+.fs-play { width: 48px; height: 40px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #ff3b5c, #ff9a3c); color: #fff !important; font-size: 16px; }
+.fs-export { display: block; width: 100% !important; max-width: 340px; margin: 14px auto 0 !important; padding: 13px; border: 0; border-radius: 16px; font-weight: 900 !important; font-size: 15px !important; background: #fff; color: #111 !important; }
+.fs-export:hover { filter: brightness(0.94); }
+.fs-note { display: block; max-width: 340px; margin: 6px auto 0; color: #8e91aa; font-size: 11.5px; text-align: center; }
+.fs-notice { max-width: 340px; margin: 12px auto 0; padding: 10px 12px; border-radius: 12px; background: rgba(255, 179, 71, 0.1); border: 1px solid rgba(255, 179, 71, 0.35); color: #ffd39a; font-size: 13px; }
+.fs-notice.ok { background: rgba(53, 214, 176, 0.1); border-color: rgba(53, 214, 176, 0.35); color: #9ff0d9; }
+
+@media (max-width: 1100px) {
+  .fs-grid { grid-template-columns: 1fr; }
+  .fs-right { position: static; }
+  .fs-versus { grid-template-columns: 1fr; }
+  .fs-vs { justify-self: center; }
+}
+.fs .fs-play { width: 48px !important; min-width: 48px; height: 40px !important; padding: 0 !important; display: grid; place-items: center; }
+
+/* Techniques spéciales */
+.fs-specials { margin-top: 12px; padding: 10px 12px 12px; border-radius: 14px; background: linear-gradient(135deg, rgba(255, 196, 0, 0.1), rgba(255, 90, 95, 0.08)); border: 1px solid rgba(255, 196, 0, 0.3); }
+.fs-sp-title { display: block; font-weight: 800; font-size: 13px; color: #ffd66b; }
+.fs-sp-title small { margin-left: 6px; font-weight: 500; color: #b9a777; }
+.fs-actions button.sp { border-color: rgba(255, 196, 0, 0.45); background: rgba(255, 196, 0, 0.08); font-weight: 700; }
+.fs-actions button.sp:hover { border-color: #ffd66b; background: rgba(255, 196, 0, 0.18); }
+.fs-step.sp { border-color: rgba(255, 196, 0, 0.45); background: rgba(255, 196, 0, 0.08); }
+.fs-step.sp .fs-act { font-weight: 800; color: #ffe39a; }

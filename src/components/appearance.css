@@ -1,0 +1,68 @@
+/* ---------- Couleur du site et interface ---------- */
+.ap-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.ap-color {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  margin: 0;
+  padding: 12px 8px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: #d8dbf0;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ap-color > span { position: relative; width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.6); overflow: hidden; }
+.ap-color.on { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+.ap-custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ap-custom > span::after { content: "＋"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 900; text-shadow: 0 1px 3px #000; pointer-events: none; }
+
+.ap-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; padding: 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.2); }
+.ap-sample-btn { padding: 9px 16px; border-radius: 10px; background: linear-gradient(135deg, #7c5cf5, #35d6b0); color: #fff; font-weight: 800; font-size: 13px; }
+.ap-sample-chip { padding: 7px 13px; border-radius: 999px; border: 1px solid #8b6cf7; background: rgba(118, 90, 240, 0.35); color: #fff; font-weight: 700; font-size: 13px; }
+.ap-sample-bar { flex: 1; min-width: 120px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.ap-sample-bar i { display: block; width: 60%; height: 100%; background: #7c5cf5; }
+
+.ap-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.ap-theme {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: auto;
+  margin: 0;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: #e6e8f5;
+  text-align: left;
+  cursor: pointer;
+}
+.ap-theme.on { border-color: #8b6cf7; box-shadow: 0 0 0 3px rgba(139, 108, 247, 0.3); }
+.ap-theme small { color: #9fa3ba; font-size: 12px; }
+.ap-mock { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); }
+.ap-mock-side { position: absolute; top: 0; bottom: 0; left: 0; width: 24%; }
+.ap-mock-card { position: absolute; top: 18%; left: 32%; right: 8%; bottom: 18%; border-radius: 6px; }
+.ap-mock-card b { position: absolute; left: 12%; bottom: 16%; width: 40%; height: 18%; border-radius: 4px; }
+
+.ap-label { margin: 6px 0 8px; color: #cfd2e6; font-size: 13px; font-weight: 700; }
+.ap-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.ap-chips button {
+  width: auto;
+  margin: 0;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d8dbf0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ap-chips button.on { background: rgba(118, 90, 240, 0.35); border-color: #8b6cf7; color: #fff; }
+.ap-calm { margin-top: 8px; }
