@@ -1,4 +1,4 @@
-import { handleProfile, handlePassword, handleLogoutOthers, handleServices } from "./account.js";
+import { handleProfile, handlePassword, handleLogoutOthers, handleServices, handlePrefs } from "./account.js";
 import { handleRemoveBg } from "./removeBg.js";
 import { handleLocalTts } from "./localTts.js";
 import { handleTts } from "./tts.js";
@@ -105,7 +105,13 @@ function setSession(res, userId) {
 function clearSession(res) {
   res.setHeader("Set-Cookie", "session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0");
 }
-const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email });
+// Propriétaire du site : l'email OWNER_EMAIL du fichier .env, sinon le tout premier compte créé
+function isOwner(u) {
+  const owner = (process.env.OWNER_EMAIL || "").trim().toLowerCase();
+  if (owner) return u.email === owner;
+  try { return readUsers()[0]?.id === u.id; } catch { return false; }
+}
+const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email, bio: u.bio || "", tiktok: u.tiktok || "", phone: u.phone || "", prefs: u.prefs || null, isOwner: isOwner(u) });
 
 // Limite : 10 requêtes par minute et par IP
 const hits = new Map();
@@ -264,6 +270,7 @@ http
         if (route === "GET /api/account/services") return await handleServices(ctx, res);
         if (tooMany(ip)) return send(res, 429, { error: "Trop d'essais. Réessaie dans une minute." });
         if (route === "POST /api/account/profile") return handleProfile(ctx, me, await readJson(req), res);
+        if (route === "POST /api/account/prefs") return handlePrefs(ctx, me, await readJson(req), res);
         if (route === "POST /api/account/password") return handlePassword(ctx, me, await readJson(req), res);
         if (route === "POST /api/account/logout-others") return handleLogoutOthers(ctx, me, res);
       }

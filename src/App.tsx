@@ -61,9 +61,10 @@ function Workspace({ user, intro, onIntroDone, onLogout, onUserChange }: Workspa
 
   // Couleur et interface choisies dans « Mes paramètres » (remises par défaut à la déconnexion)
   useEffect(() => {
-    applyAppearance(loadAppearance(user.id));
+    // Seul le propriétaire du site règle l'apparence ; les autres comptes gardent celle d'origine
+    applyAppearance(user.isOwner ? loadAppearance(user.id) : APPEARANCE_DEFAULT);
     return () => applyAppearance(APPEARANCE_DEFAULT);
-  }, [user.id]);
+  }, [user.id, user.isOwner]);
   const [activePage, setActivePage] = useState<Page>(() => {
     try {
       const page = localStorage.getItem(pageKey);

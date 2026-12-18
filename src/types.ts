@@ -21,10 +21,21 @@ export interface Project extends ProjectDraft {
 }
 
 
+export interface NotifPrefs {
+  notifs: Record<string, boolean[]>; // [email, téléphone, site]
+  quiet: { on: boolean; from: number; to: number };
+  digest: "semaine" | "mois" | "jamais";
+}
+
 export interface User {
   id: string;
   name: string;
   email: string;
+  bio?: string;
+  tiktok?: string;
+  phone?: string;
+  prefs?: NotifPrefs | null;
+  isOwner?: boolean; // propriétaire du site : seul à régler l'apparence
 }
 
 export interface TimelineItem {

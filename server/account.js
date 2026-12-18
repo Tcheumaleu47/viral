@@ -17,21 +17,42 @@ function update(ctx, id, change) {
   return users[i];
 }
 
-// POST /api/account/profile { name, email, password }
+// POST /api/account/profile { name, email, bio, tiktok, phone, password }
+const PHONE = /^\+\d{1,4} \d[\d ]{5,16}$/;
 export function handleProfile(ctx, user, input, res) {
   const name = String(input.name ?? user.name).trim().slice(0, 50);
   const email = String(input.email ?? user.email).trim().toLowerCase().slice(0, 120);
+  const bio = String(input.bio ?? user.bio ?? "").trim().slice(0, 160);
+  const tk = String(input.tiktok ?? user.tiktok ?? "").trim().replace(/^@+/, "").replace(/[^\w.]/g, "").slice(0, 29);
+  const tiktok = tk ? "@" + tk : "";
+  const phone = String(input.phone ?? user.phone ?? "").trim().slice(0, 24);
   if (!name) return ctx.send(res, 400, { error: "Entre ton prénom ou pseudo." });
   if (!EMAIL.test(email)) return ctx.send(res, 400, { error: "Adresse email invalide." });
+  if (phone && !PHONE.test(phone)) return ctx.send(res, 400, { error: "Numéro de téléphone invalide." });
 
-  if (email !== user.email) {
-    // Changer d'email = changer d'identifiant : on redemande le mot de passe
+  // Changer d'email ou de téléphone = changer un moyen de connexion : on redemande le mot de passe
+  if (email !== user.email || phone !== (user.phone || "")) {
     if (!ctx.checkPassword(String(input.password || ""), user.passwordHash))
-      return ctx.send(res, 401, { error: "Mot de passe incorrect : il faut le confirmer pour changer d'email." });
-    if (ctx.readUsers().some((u) => u.email === email && u.id !== user.id))
+      return ctx.send(res, 401, { error: "Mot de passe incorrect : il faut le confirmer pour changer ton email ou ton téléphone." });
+    if (email !== user.email && ctx.readUsers().some((u) => u.email === email && u.id !== user.id))
       return ctx.send(res, 409, { error: "Un autre compte utilise déjà cet email." });
   }
-  const saved = update(ctx, user.id, { name, email });
+  const saved = update(ctx, user.id, { name, email, bio, tiktok, phone });
+  return ctx.send(res, 200, { user: ctx.publicUser(saved) });
+}
+
+// POST /api/account/prefs { notifs: { [événement]: [email, tél, site] }, quiet: { on, from, to }, digest }
+const EVENTS = ["export", "credits", "styles", "device", "tips"];
+export function handlePrefs(ctx, user, input, res) {
+  const notifs = {};
+  for (const e of EVENTS) {
+    const v = input?.notifs?.[e];
+    notifs[e] = [0, 1, 2].map((i) => Boolean(Array.isArray(v) && v[i]));
+  }
+  const hour = (h, d) => (Number.isInteger(h) && h >= 0 && h < 24 ? h : d);
+  const quiet = { on: Boolean(input?.quiet?.on), from: hour(input?.quiet?.from, 22), to: hour(input?.quiet?.to, 8) };
+  const digest = ["semaine", "mois", "jamais"].includes(input?.digest) ? input.digest : "semaine";
+  const saved = update(ctx, user.id, { prefs: { notifs, quiet, digest } });
   return ctx.send(res, 200, { user: ctx.publicUser(saved) });
 }
 
