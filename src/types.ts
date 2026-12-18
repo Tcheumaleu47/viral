@@ -35,7 +35,7 @@ export interface User {
   tiktok?: string;
   phone?: string;
   prefs?: NotifPrefs | null;
-  isOwner?: boolean; // propriétaire du site : seul à régler l'apparence
+  isOwner?: boolean; // propriétaire du site : seul à voir « Services et clés »
 }
 
 export interface TimelineItem {

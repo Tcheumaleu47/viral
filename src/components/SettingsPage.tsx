@@ -23,8 +23,8 @@ const ALL_TRACKS: { id: Tab; tag: string; label: string; lead: string; color: st
   { id: "contact", tag: "V2", label: "Email et téléphone", lead: "L'email sert à te connecter. Le téléphone sécurise ton compte.", color: "#3d7fd9" },
   { id: "notifs", tag: "A1", label: "Notifications", lead: "Comme une console de mixage : allume seulement ce qui mérite de te déranger.", color: "#2fbf71" },
   { id: "security", tag: "A2", label: "Sécurité", lead: "Mot de passe et appareils connectés.", color: "#ff3b30" },
-  { id: "services", tag: "K1", label: "Services et clés", lead: "Ce qui est branché sur ton ordinateur : voix, IA, détourage.", color: "#e8b04a" },
-  { id: "look", tag: "FX", label: "Apparence", lead: "Réservé au propriétaire du site : couleur, thème, taille et police.", color: "#c2468f", owner: true },
+  { id: "services", tag: "K1", label: "Services et clés", lead: "Réservé au propriétaire du site : ce qui est branché sur ton ordinateur (voix, IA, détourage).", color: "#e8b04a", owner: true },
+  { id: "look", tag: "FX", label: "Apparence", lead: "Couleur, thème, taille et police : tout le site suit.", color: "#c2468f" },
   { id: "data", tag: "T1", label: "Données", lead: "Exporter tes projets ou supprimer ton compte.", color: "#7d828d", soon: true },
 ];
 
@@ -165,8 +165,8 @@ function SettingsPage({ user, onUserChange }: SettingsPageProps) {
               {tab === "contact" && <ContactTab user={user} onUserChange={onUserChange} />}
               {tab === "notifs" && <NotifsTab user={user} onUserChange={onUserChange} />}
               {tab === "security" && <SecurityTab />}
-              {tab === "services" && <ServicesTab />}
-              {tab === "look" && user.isOwner && (
+              {tab === "services" && user.isOwner && <ServicesTab />}
+              {tab === "look" && (
                 <>
                   <ColorTab userId={user.id} />
                   <InterfaceTab userId={user.id} />

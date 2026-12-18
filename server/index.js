@@ -267,7 +267,11 @@ http
         const me = currentUser(req);
         if (!me) return send(res, 401, { error: "Connecte-toi." });
         const ctx = { readUsers, writeUsers, hashPassword, checkPassword, setSession, publicUser, send };
-        if (route === "GET /api/account/services") return await handleServices(ctx, res);
+        if (route === "GET /api/account/services") {
+          // Clés et crédits du serveur : seulement pour le propriétaire du site
+          if (!isOwner(me)) return send(res, 403, { error: "Réservé au propriétaire du site." });
+          return await handleServices(ctx, res);
+        }
         if (tooMany(ip)) return send(res, 429, { error: "Trop d'essais. Réessaie dans une minute." });
         if (route === "POST /api/account/profile") return handleProfile(ctx, me, await readJson(req), res);
         if (route === "POST /api/account/prefs") return handlePrefs(ctx, me, await readJson(req), res);
