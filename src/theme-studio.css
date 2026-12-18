@@ -287,3 +287,6 @@ html .wizard-types .wizard-type, html .wizard-formats .wizard-format { backgroun
 html .wizard-types .wizard-type:hover, html .wizard-formats .wizard-format:hover { border-color: rgba(255, 255, 255, .3) !important; }
 html .wizard-formats .wizard-format.selected, html .wizard-types .wizard-type.selected { border-color: var(--st-acc) !important; }
 html .kv-credits { white-space: nowrap; }
+
+/* Photo de profil dans le menu */
+html .kv-user-pic { width: 36px; height: 36px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid var(--st-acc, #ff6b3d); }

@@ -19,7 +19,7 @@ const ICONS: Record<Tab, ReactNode> = {
 };
 
 const ALL_TRACKS: { id: Tab; tag: string; label: string; lead: string; color: string; soon?: boolean; owner?: boolean }[] = [
-  { id: "profile", tag: "V1", label: "Profil", lead: "Ce que les autres voient quand tu partages un édit depuis Viral.", color: "#ff6b3d" },
+  { id: "profile", tag: "V1", label: "Profil", lead: "Ta photo, ta bannière et ce que les autres voient quand tu partages un édit.", color: "#ff6b3d" },
   { id: "contact", tag: "V2", label: "Email et téléphone", lead: "L'email sert à te connecter. Le téléphone sécurise ton compte.", color: "#3d7fd9" },
   { id: "notifs", tag: "A1", label: "Notifications", lead: "Comme une console de mixage : allume seulement ce qui mérite de te déranger.", color: "#2fbf71" },
   { id: "security", tag: "A2", label: "Sécurité", lead: "Mot de passe et appareils connectés.", color: "#ff3b30" },
@@ -112,8 +112,9 @@ function SettingsPage({ user, onUserChange }: SettingsPageProps) {
 
   return (
     <div className="ps" onPointerMove={spot}>
-      <header className="ps-head">
-        <div className="ps-ring"><div>{user.name.trim().charAt(0).toUpperCase() || "?"}</div></div>
+      <header className={`ps-head${user.banner ? " has-banner" : ""}`}>
+        <div className="ps-banner" style={user.banner ? { backgroundImage: `url(${user.banner})` } : undefined} aria-hidden="true" />
+        <div className="ps-ring"><div>{user.avatar ? <img src={user.avatar} alt="" /> : user.name.trim().charAt(0).toUpperCase() || "?"}</div></div>
         <div>
           <div className="ps-mono"><i className="ps-rec" /> PARAMÈTRES · {tc}</div>
           <h1>Mes paramètres</h1>
@@ -219,6 +220,86 @@ function SaveBar({ show, onCancel, onSave }: { show: boolean; onCancel: () => vo
   );
 }
 
+/* ---------- Photo de profil et bannière ---------- */
+// L'image est recadrée et réduite dans le navigateur avant l'envoi (rapide et léger)
+function cropImage(file: File, w: number, h: number): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.max(w / img.width, h / img.height);
+      const sw = w / scale;
+      const sh = h / scale;
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      c.getContext("2d")!.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, w, h);
+      URL.revokeObjectURL(img.src);
+      resolve(c.toDataURL("image/jpeg", 0.86));
+    };
+    img.onerror = () => reject(new Error("Cette image ne s'ouvre pas."));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+function PhotoCard({ user, onUserChange }: SettingsPageProps) {
+  const [busy, setBusy] = useState<"" | "avatar" | "banner">("");
+  const [error, setError] = useState("");
+
+  async function upload(kind: "avatar" | "banner", file?: File) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) return setError("Choisis une image (JPG, PNG ou WebP).");
+    setBusy(kind);
+    setError("");
+    try {
+      const data = await cropImage(file, kind === "avatar" ? 320 : 1500, kind === "avatar" ? 320 : 500);
+      const r = await post(`/api/account/image/${kind}`, { data });
+      if (r.user) onUserChange(r.user);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Erreur.");
+    } finally {
+      setBusy("");
+    }
+  }
+  async function remove(kind: "avatar" | "banner") {
+    setBusy(kind);
+    setError("");
+    try {
+      const r = await post(`/api/account/image/${kind}`, { remove: true });
+      if (r.user) onUserChange(r.user);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Erreur.");
+    } finally {
+      setBusy("");
+    }
+  }
+
+  return (
+    <section className="st-card">
+      <h3>Photo et bannière <span className="ps-mono">JPG · PNG · WEBP</span></h3>
+      <p className="st-help">La bannière s'affiche en haut de ton profil, la photo partout où ton nom apparaît.</p>
+      <div className={`ps-cover${busy === "banner" ? " busy" : ""}`} style={user.banner ? { backgroundImage: `url(${user.banner})` } : undefined}>
+        {!user.banner && <span className="ps-mono">AUCUNE BANNIÈRE · 1500 × 500</span>}
+        <div className={`ps-pic${busy === "avatar" ? " busy" : ""}`}>
+          {user.avatar ? <img src={user.avatar} alt="Ta photo de profil" /> : <span>{user.name.trim().charAt(0).toUpperCase() || "?"}</span>}
+        </div>
+      </div>
+      <div className="ps-inline ps-pic-actions">
+        <label className="st-ghost ps-file">
+          {busy === "avatar" ? "Envoi…" : user.avatar ? "Changer la photo" : "Ajouter une photo"}
+          <input type="file" accept="image/jpeg,image/png,image/webp" disabled={!!busy} onChange={(e) => { void upload("avatar", e.target.files?.[0]); e.target.value = ""; }} />
+        </label>
+        <label className="st-ghost ps-file">
+          {busy === "banner" ? "Envoi…" : user.banner ? "Changer la bannière" : "Ajouter une bannière"}
+          <input type="file" accept="image/jpeg,image/png,image/webp" disabled={!!busy} onChange={(e) => { void upload("banner", e.target.files?.[0]); e.target.value = ""; }} />
+        </label>
+        {user.avatar && <button type="button" className="ps-textbtn" disabled={!!busy} onClick={() => void remove("avatar")}>Retirer la photo</button>}
+        {user.banner && <button type="button" className="ps-textbtn" disabled={!!busy} onClick={() => void remove("banner")}>Retirer la bannière</button>}
+      </div>
+      {error && <p className="st-error">{error}</p>}
+    </section>
+  );
+}
+
 /* ---------- V1 Profil ---------- */
 function ProfileTab({ user, onUserChange }: SettingsPageProps) {
   const [name, setName] = useState(user.name);
@@ -229,6 +310,7 @@ function ProfileTab({ user, onUserChange }: SettingsPageProps) {
 
   return (
     <>
+      <PhotoCard user={user} onUserChange={onUserChange} />
       <section className="st-card">
         <h3>Identité</h3>
         <p className="st-help">Ton pseudo s'affiche dans le menu et sur tes exports.</p>
@@ -318,9 +400,9 @@ function EmailCard({ user, onUserChange }: SettingsPageProps) {
     <section className="st-card">
       <h3>
         <svg className="ps-i" viewBox="0 0 24 24" aria-hidden="true">{ICONS.contact}</svg>Adresse email
-        <span className="ps-badge">ACTIVE</span>
+        <span className={`ps-badge${user.emailVerified === false ? " off" : ""}`}>{user.emailVerified === false ? "À VÉRIFIER" : "VÉRIFIÉE"}</span>
       </h3>
-      <p className="st-help">Tu t'en sers pour te connecter. On redemande ton mot de passe avant de la changer.</p>
+      <p className="st-help">Tu t'en sers pour te connecter. Pour la changer, on te demande ton mot de passe puis un code envoyé à la nouvelle adresse.</p>
       <div className="ps-value">
         <span className={flash ? "ps-pop" : ""}>{user.email}</span>
         {flash ? <span className="ps-ok">{flash}</span> : !open && <button type="button" className="st-ghost" onClick={() => setOpen(true)}>Changer</button>}

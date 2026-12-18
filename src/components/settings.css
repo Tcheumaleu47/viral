@@ -227,3 +227,33 @@
   .ps *, .ps *::before, .ps *::after { animation: none !important; transition: none !important; }
 }
 .ps-console > .h.ev { align-items: flex-start; }
+
+/* Bannière derrière l'en-tête */
+.ps-head { position: relative; isolation: isolate; }
+.ps-head.has-banner { padding: 60px 20px 18px; border-radius: 12px; overflow: hidden; border: 1px solid var(--ps-line); }
+.ps-banner { display: none; }
+.ps-head.has-banner .ps-banner { display: block; position: absolute; inset: 0; z-index: -1; background: center/cover no-repeat; animation: ps-kb 18s ease-in-out infinite alternate; }
+.ps-head.has-banner .ps-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,12,15,.15), rgba(11,12,15,.85)); }
+@keyframes ps-kb { to { transform: scale(1.08); } }
+.ps-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+/* Carte photo + bannière */
+.ps-cover { position: relative; height: 150px; margin-bottom: 52px; border-radius: 8px; border: 1px dashed #33363e;
+  background: center/cover no-repeat, repeating-linear-gradient(135deg, #15161a 0 12px, #121317 12px 24px); display: grid; place-items: center; }
+.ps-cover[style] { border-style: solid; }
+.ps-cover.busy::after, .ps-pic.busy::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, transparent, rgba(255,107,61,.35), transparent) no-repeat; background-size: 40% 100%; animation: ps-load 1s linear infinite; }
+@keyframes ps-load { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+.ps-pic { position: absolute; left: 18px; bottom: -42px; width: 88px; height: 88px; border-radius: 50%; padding: 3px; overflow: hidden;
+  background: conic-gradient(var(--ps-acc), var(--ps-rec), #c2468f, var(--ps-acc)); }
+.ps-pic img, .ps-pic span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #1c1e24; font-weight: 800; font-size: 32px; border: 3px solid var(--ps-panel2); }
+.ps-pic-actions { padding-left: 4px; }
+.ps .ps-file { position: relative; }
+.ps-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ps-textbtn { border: 0; background: none; padding: 0 4px; color: var(--ps-dim); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.ps-textbtn:hover { color: var(--ps-rec); }
+@media (max-width: 600px) { .ps-cover { height: 110px; } .ps-pic { width: 72px; height: 72px; bottom: -34px; } .ps-cover { margin-bottom: 44px; } }
+.ps-head.has-banner .ps-banner::after { background: linear-gradient(90deg, rgba(11,12,15,.8), rgba(11,12,15,.2) 70%), linear-gradient(180deg, transparent 40%, rgba(11,12,15,.7)); }
+@media (max-width: 600px) {
+  .ps-head.has-banner { flex-direction: column; align-items: flex-start; gap: 12px; padding: 80px 16px 16px; }
+  .ps-head.has-banner .ps-mono { flex-wrap: wrap; }
+}

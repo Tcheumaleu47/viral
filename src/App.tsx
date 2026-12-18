@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import CreateFlow from "./components/CreateFlow";
 import AuthPage from "./components/AuthPage";
+import VerifyEmail from "./components/VerifyEmail";
 import SideMenu from "./components/SideMenu";
 import { APPEARANCE_DEFAULT, applyAppearance, loadAppearance } from "./appearance";
 import SettingsPage from "./components/SettingsPage";
@@ -352,6 +353,9 @@ function App() {
 
   if (checking) return <div className="auth-loading">Chargement…</div>;
   if (!user) return <AuthPage onAuth={(u) => { setIntro(true); setUser(u); }} />;
+
+  // Compte pas encore vérifié : on demande d'abord le code reçu par email
+  if (user.emailVerified === false) return <VerifyEmail user={user} onUserChange={setUser} onLogout={handleLogout} />;
 
   return <Workspace key={user.id} user={user} intro={intro} onIntroDone={introDone} onLogout={handleLogout} onUserChange={setUser} />;
 }

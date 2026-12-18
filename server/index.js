@@ -1,4 +1,5 @@
-import { handleProfile, handlePassword, handleLogoutOthers, handleServices, handlePrefs } from "./account.js";
+import { handleProfile, handlePassword, handleLogoutOthers, handleServices, handlePrefs, handleVerify, handleResend, handleImage, serveImage, sendVerification } from "./account.js";
+import { mailReady } from "./mail.js";
 import { handleRemoveBg } from "./removeBg.js";
 import { handleLocalTts } from "./localTts.js";
 import { handleTts } from "./tts.js";
@@ -111,7 +112,13 @@ function isOwner(u) {
   if (owner) return u.email === owner;
   try { return readUsers()[0]?.id === u.id; } catch { return false; }
 }
-const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email, bio: u.bio || "", tiktok: u.tiktok || "", phone: u.phone || "", prefs: u.prefs || null, isOwner: isOwner(u) });
+const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email, bio: u.bio || "", tiktok: u.tiktok || "", phone: u.phone || "", prefs: u.prefs || null, isOwner: isOwner(u),
+  // Les comptes créés avant la vérification par email restent valides
+  emailVerified: u.emailVerified !== false,
+  avatar: u.avatar ? `/api/images/${u.avatar}` : "",
+  banner: u.banner ? `/api/images/${u.banner}` : "",
+  // Sans SMTP, le code s'affiche dans le terminal du serveur
+  mailInTerminal: !mailReady() });
 
 // Limite : 10 requêtes par minute et par IP
 const hits = new Map();
@@ -262,6 +269,12 @@ http
         return user ? send(res, 200, { user: publicUser(user) }) : send(res, 401, { error: "Non connecté." });
       }
 
+      // Photos de profil et bannières
+      if (req.method === "GET" && req.url.startsWith("/api/images/")) {
+        if (serveImage(req.url.slice(12).split("?")[0], res)) return;
+        return send(res, 404, { error: "Image introuvable." });
+      }
+
       // Page « Mes paramètres »
       if (route.startsWith("POST /api/account/") || route === "GET /api/account/services") {
         const me = currentUser(req);
@@ -273,7 +286,11 @@ http
           return await handleServices(ctx, res);
         }
         if (tooMany(ip)) return send(res, 429, { error: "Trop d'essais. Réessaie dans une minute." });
-        if (route === "POST /api/account/profile") return handleProfile(ctx, me, await readJson(req), res);
+        if (route === "POST /api/account/verify") return handleVerify(ctx, me, await readJson(req), res);
+        if (route === "POST /api/account/verify/resend") return await handleResend(ctx, me, res);
+        if (route === "POST /api/account/image/avatar") return await handleImage(ctx, me, "avatar", req, res);
+        if (route === "POST /api/account/image/banner") return await handleImage(ctx, me, "banner", req, res);
+        if (route === "POST /api/account/profile") return await handleProfile(ctx, me, await readJson(req), res);
         if (route === "POST /api/account/prefs") return handlePrefs(ctx, me, await readJson(req), res);
         if (route === "POST /api/account/password") return handlePassword(ctx, me, await readJson(req), res);
         if (route === "POST /api/account/logout-others") return handleLogoutOthers(ctx, me, res);
@@ -306,11 +323,14 @@ http
           email,
           passwordHash: hashPassword(password),
           createdAt: Date.now(),
+          emailVerified: false, // un code est envoyé par email juste après
         };
         users.push(user);
         writeUsers(users);
         setSession(res, user.id);
-        return send(res, 201, { user: publicUser(user) });
+        const ctx = { readUsers, writeUsers, hashPassword, checkPassword, setSession, publicUser, send };
+        const saved = await sendVerification(ctx, user);
+        return send(res, 201, { user: publicUser(saved) });
       }
 
       if (route === "POST /api/login") {

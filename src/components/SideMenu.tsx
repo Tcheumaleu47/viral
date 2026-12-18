@@ -213,7 +213,7 @@ function SideMenu({ open, onClose, active, onNavigate, user, onLogout, logo }: S
 
         <div className="kv-drawer-foot">
           <div className="kv-user">
-            <span aria-hidden="true">👤</span>
+            {user.avatar ? <img className="kv-user-pic" src={user.avatar} alt="" /> : <span aria-hidden="true">👤</span>}
             <div>
               <strong>{user.name}</strong>
               <small>{user.email}</small>

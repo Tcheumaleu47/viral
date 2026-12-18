@@ -35,6 +35,10 @@ export interface User {
   tiktok?: string;
   phone?: string;
   prefs?: NotifPrefs | null;
+  emailVerified?: boolean;
+  avatar?: string; // adresse de la photo de profil
+  banner?: string; // adresse de la bannière
+  mailInTerminal?: boolean; // pas de SMTP : le code s'affiche dans le terminal du serveur
   isOwner?: boolean; // propriétaire du site : seul à voir « Services et clés »
 }
 
