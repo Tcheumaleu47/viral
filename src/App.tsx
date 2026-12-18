@@ -4,6 +4,7 @@ import AuthPage from "./components/AuthPage";
 import SideMenu from "./components/SideMenu";
 import { APPEARANCE_DEFAULT, applyAppearance, loadAppearance } from "./appearance";
 import SettingsPage from "./components/SettingsPage";
+import Showreel, { IntroReel, StatsRow } from "./components/Showreel";
 import type { Page, Project, ProjectDraft, User } from "./types";
 import "./App.css";
 import "./kreaviral.css";
@@ -47,11 +48,13 @@ function BrandLogo() {
 
 interface WorkspaceProps {
   user: User;
+  intro: boolean;
+  onIntroDone: () => void;
   onLogout: () => void;
   onUserChange: (user: User) => void;
 }
 
-function Workspace({ user, onLogout, onUserChange }: WorkspaceProps) {
+function Workspace({ user, intro, onIntroDone, onLogout, onUserChange }: WorkspaceProps) {
   // Chaque compte a ses propres projets
   const storageKey = `${STORAGE_KEY}-${user.id}`;
   const pageKey = `viral-page-${user.id}`;
@@ -148,6 +151,7 @@ function Workspace({ user, onLogout, onUserChange }: WorkspaceProps) {
   const totalMinutes = Math.round(totalSeconds / 60);
   return (
     <div className="kv-app">
+      {intro && <IntroReel onDone={onIntroDone} />}
       <header className="kv-header">
         <button
           className="kv-burger"
@@ -174,6 +178,8 @@ function Workspace({ user, onLogout, onUserChange }: WorkspaceProps) {
       <main className="kv-main">
         {activePage === "Dashboard" && (
           <>
+            <Showreel />
+
             <section className="kv-banner">
               <div>
                 <span className="kv-eyebrow">STUDIO</span>
@@ -184,6 +190,8 @@ function Workspace({ user, onLogout, onUserChange }: WorkspaceProps) {
                 Nouvelle création →
               </button>
             </section>
+
+            <StatsRow />
 
             <section className="kv-cards">
               <article className="kv-card">
@@ -320,6 +328,9 @@ function Workspace({ user, onLogout, onUserChange }: WorkspaceProps) {
 function App() {
   const [user, setUser] = useState<User | null>(null);
   const [checking, setChecking] = useState(true);
+  // Intro vidéo : juste après l'inscription ou la connexion (et une fois par session au retour sur le site)
+  const [intro, setIntro] = useState(() => { try { return !sessionStorage.getItem("viral-intro-vu"); } catch { return false; } });
+  const introDone = useCallback(() => { setIntro(false); try { sessionStorage.setItem("viral-intro-vu", "1"); } catch { /* rien */ } }, []);
 
   // Au chargement : on regarde si une session existe déjà
   useEffect(() => {
@@ -340,9 +351,9 @@ function App() {
   }
 
   if (checking) return <div className="auth-loading">Chargement…</div>;
-  if (!user) return <AuthPage onAuth={setUser} />;
+  if (!user) return <AuthPage onAuth={(u) => { setIntro(true); setUser(u); }} />;
 
-  return <Workspace key={user.id} user={user} onLogout={handleLogout} onUserChange={setUser} />;
+  return <Workspace key={user.id} user={user} intro={intro} onIntroDone={introDone} onLogout={handleLogout} onUserChange={setUser} />;
 }
 
 interface VideoCardProps {

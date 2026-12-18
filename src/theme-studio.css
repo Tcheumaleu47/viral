@@ -1,0 +1,289 @@
+/* THÈME « SALLE DE MONTAGE »
+   Chargé en dernier (main.tsx) : il habille le site sans toucher aux autres fichiers CSS.
+   1) theme-studio.generated.css recolore tout le site (violet "IA" -> orange du logo, bleu nuit -> graphite).
+   2) Ce fichier ajoute le style "logiciel de montage" : polices, timeline, tête de lecture, effets au survol.
+   Pour revenir à l'ancien style : enlever l'import de ce fichier dans main.tsx. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800&family=JetBrains+Mono:wght@500&display=swap");
+@import "./theme-studio.generated.css";
+
+:root {
+  --st-bg: #0d0e11;
+  --st-panel: #15171c;
+  --st-line: #262931;
+  --st-ink: #eceef2;
+  --st-dim: #8c919c;
+  --st-acc: #ff6b3d;   /* orange du logo */
+  --st-rec: #ff3b30;   /* tête de lecture */
+  --st-v: #3d7fd9;     /* piste vidéo */
+  --st-t: #c2468f;     /* piste texte */
+  --st-a: #2fbf71;     /* piste audio */
+  --st-fx: #e8b04a;    /* effets */
+  --st-mono: "JetBrains Mono", ui-monospace, monospace;
+  --st-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- FOND : grille After Effects + grain ---------- */
+html body { font-family: "Archivo", system-ui, sans-serif; background: var(--st-bg); }
+html .kv-app {
+  background:
+    linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--st-bg);
+  color: var(--st-ink);
+}
+html .kv-app::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: st-grain .5s steps(2) infinite;
+}
+@keyframes st-grain { 50% { transform: translate(-2%, 1%); } }
+
+html h1, html h2, html h3 { font-family: "Archivo", sans-serif; font-stretch: 112%; letter-spacing: -.02em; }
+
+/* ---------- BARRE DU HAUT : timeline + tête de lecture qui défile ---------- */
+html .kv-header { background: rgba(13, 14, 17, .86); border-bottom: 1px solid var(--st-line); }
+html .kv-header::after {
+  content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--st-rec) 48%, var(--st-rec) 52%, transparent) no-repeat;
+  background-size: 140px 1px; animation: st-scan 6s linear infinite;
+}
+@keyframes st-scan { from { background-position: -140px 0; } to { background-position: calc(100% + 140px) 0; } }
+html .kv-logo-text { font-stretch: 112%; font-weight: 800; letter-spacing: -.01em; }
+html .kv-credits {
+  font-family: var(--st-mono); font-size: 12px; background: none; border: 1px solid var(--st-line); border-radius: 4px;
+}
+html .kv-credits::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--st-rec); animation: st-rec 1.2s steps(2) infinite;
+}
+@keyframes st-rec { 50% { opacity: .15; } }
+
+/* ---------- ÉTIQUETTES en timecode ---------- */
+html .kv-eyebrow, html .kv-soon, html .wizard-num, html .wizard-badge {
+  font-family: var(--st-mono); letter-spacing: .04em;
+}
+html .kv-eyebrow { color: var(--st-dim); }
+html .kv-eyebrow::before { content: "● REC  "; color: var(--st-rec); }
+
+/* ---------- BANNIÈRE = moniteur programme avec mini timeline ---------- */
+html .kv-banner {
+  position: relative; overflow: hidden; border-radius: 10px; padding-bottom: 64px;
+  background: var(--st-panel); border: 1px solid var(--st-line);
+}
+html .kv-banner::before {   /* pistes */
+  content: ""; position: absolute; left: 34px; right: 34px; bottom: 18px; height: 28px; opacity: .9;
+  background:
+    linear-gradient(90deg, var(--st-v) 0 18%, transparent 18% 19%, var(--st-v) 19% 31%, transparent 31% 32%, var(--st-v) 32% 56%, transparent 56% 57%, var(--st-v) 57% 72%, transparent 72% 73%, var(--st-v) 73%) 0 0 / 100% 8px no-repeat,
+    linear-gradient(90deg, transparent 6%, var(--st-t) 6% 26%, transparent 26% 40%, var(--st-t) 40% 62%, transparent 62% 70%, var(--st-t) 70% 88%, transparent 88%) 0 10px / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--st-a) 0 2px, transparent 2px 4px) 0 20px / 100% 8px no-repeat;
+  -webkit-mask: linear-gradient(90deg, #000 0 100%) no-repeat 0 0 / 0 100%;
+  mask: linear-gradient(90deg, #000 0 100%) no-repeat 0 0 / 0 100%;
+  animation: st-build 1.4s var(--st-ease) .3s forwards;
+}
+@keyframes st-build { to { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; } }
+html .kv-banner::after {   /* tête de lecture */
+  content: ""; position: absolute; bottom: 12px; height: 40px; width: 2px; left: 34px; background: var(--st-rec);
+  box-shadow: 0 0 10px rgba(255, 59, 48, .6); animation: st-play 8s linear infinite;
+}
+@keyframes st-play { to { left: calc(100% - 34px); } }
+
+/* ---------- BOUTONS : remplissage qui monte ---------- */
+html .kv-primary, html .kv-secondary {
+  position: relative; overflow: hidden; isolation: isolate; border-radius: 999px;
+  transition: transform .4s var(--st-ease), color .35s, border-color .35s;
+}
+html .kv-primary { background: var(--st-acc); color: #14100e; }
+html .kv-secondary { background: transparent; border: 1px solid var(--st-line); color: var(--st-ink); }
+html .kv-primary::before, html .kv-secondary::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--st-ink);
+  transform: translateY(101%); transition: transform .45s cubic-bezier(.7, 0, .2, 1);
+}
+html .kv-primary:hover, html .kv-secondary:hover { transform: translateY(-2px); color: #0d0e11; filter: none; border-color: var(--st-ink); }
+html .kv-primary:hover::before, html .kv-secondary:hover::before { transform: none; }
+html .kv-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--st-ease); }
+html .kv-link:hover { background-size: 100% 1px; }
+
+/* ---------- CARTES : bord qui s'allume + balayage lumineux + entrée en cascade ---------- */
+html .kv-card, html .kv-shortcut, html .kv-video-card, html .wizard-type, html .wizard-format, html .kv-empty {
+  position: relative; overflow: hidden; border-radius: 10px !important;
+  background: var(--st-panel); border: 1px solid var(--st-line);
+  transition: transform .45s var(--st-ease), border-color .3s;
+  animation: st-rise .8s var(--st-ease) both;
+}
+html .kv-card:nth-child(2), html .kv-shortcut:nth-child(2), html .wizard-type:nth-child(2) { animation-delay: .08s; }
+html .kv-card:nth-child(3), html .kv-shortcut:nth-child(3), html .wizard-type:nth-child(3) { animation-delay: .16s; }
+html .wizard-type:nth-child(4) { animation-delay: .24s; } html .wizard-type:nth-child(5) { animation-delay: .32s; } html .wizard-type:nth-child(6) { animation-delay: .4s; }
+@keyframes st-rise { from { opacity: 0; transform: translateY(26px); } }
+html .kv-card::after, html .kv-shortcut::after, html .kv-video-card::after, html .wizard-type::after, html .wizard-format::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .07) 50%, transparent 60%) no-repeat;
+  background-size: 250% 100%; background-position: 150% 0; transition: background-position .9s var(--st-ease);
+}
+html .kv-card:hover, html .kv-shortcut:hover, html .kv-video-card:hover, html .wizard-type:hover, html .wizard-format:hover {
+  transform: translateY(-4px); border-color: rgba(255, 255, 255, .28);
+}
+html .kv-card:hover::after, html .kv-shortcut:hover::after, html .kv-video-card:hover::after, html .wizard-type:hover::after, html .wizard-format:hover::after { background-position: -50% 0; }
+html .kv-big { font-stretch: 112%; font-weight: 800; }
+
+/* ---------- ÉTAPES DU STUDIO = piste de timeline avec tête de lecture ---------- */
+html .wizard-steps { position: relative; padding-top: 18px !important; border-top: 1px solid var(--st-line); }
+html .wizard-bar { height: 10px; border-radius: 2px; background: rgba(255, 255, 255, .05); }
+html .wizard-steps .done .wizard-bar { background: var(--st-v); }
+html .wizard-steps .current .wizard-bar { background: var(--st-acc); position: relative; }
+html .wizard-steps .current .wizard-bar::after {
+  content: ""; position: absolute; top: -14px; bottom: -6px; left: 50%; width: 2px; background: var(--st-rec);
+  box-shadow: 0 0 10px rgba(255, 59, 48, .7);
+}
+html .wizard-steps .current .wizard-bar::before {
+  content: ""; position: absolute; top: -18px; left: calc(50% - 5px); border: 6px solid transparent; border-top-color: var(--st-rec);
+}
+html .wizard-steps button { font-family: var(--st-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+html .wizard-card { background: var(--st-panel); border: 1px solid var(--st-line); border-radius: 12px; }
+
+/* ---------- MENU LATÉRAL ---------- */
+html .kv-drawer { background: #111216; border-right: 1px solid var(--st-line); }
+html .kv-nav-item, html .kv-sub-item { transition: background .25s, padding-left .3s var(--st-ease); }
+html .kv-nav-item:hover, html .kv-sub-item:hover { padding-left: 18px; }
+
+/* ---------- ACCUEIL VIDÉO : carrousel 3D (inspiré d'Audrey Chou Studio) + orbe lumineux (inspiré de Druva) ---------- */
+.st-hero {
+  position: relative; overflow: hidden; isolation: isolate; outline: none;
+  margin: 0 0 22px; border-radius: 14px; border: 1px solid var(--st-line);
+  background: radial-gradient(120% 80% at 50% 120%, #1a0f0a 0%, #08080a 60%);
+  min-height: 600px; display: grid; grid-template-rows: auto 1fr auto; padding: 22px 26px;
+}
+.st-hero:focus-visible { border-color: var(--st-acc); }
+/* fond « tech » à faible opacité : sol en grille qui défile, trame de points, lignes de balayage, repères */
+.st-tech { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.st-tech::before {   /* sol en perspective */
+  content: ""; position: absolute; left: -50%; right: -50%; bottom: -10%; height: 70%;
+  background:
+    linear-gradient(rgba(255, 107, 61, .35) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(255, 107, 61, .35) 1px, transparent 1px) 0 0 / 60px 60px;
+  transform: perspective(500px) rotateX(62deg); transform-origin: 50% 100%; opacity: .28;
+  -webkit-mask: linear-gradient(transparent, #000 70%); mask: linear-gradient(transparent, #000 70%);
+  animation: st-floor 3s linear infinite;
+}
+@keyframes st-floor { to { background-position: 0 60px, 0 0; } }
+.st-tech::after {   /* points + lignes de balayage + bande lumineuse qui descend */
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, transparent 0 46%, rgba(255, 255, 255, .06) 50%, transparent 54%) 0 -100% / 100% 200% no-repeat,
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px),
+    radial-gradient(rgba(255, 255, 255, .22) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  opacity: .55; animation: st-sweep 5s linear infinite;
+}
+@keyframes st-sweep { to { background-position: 0 100%, 0 0, 0 0; } }
+.st-hero-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; position: relative; z-index: 3; }
+.st-brand { font-weight: 800; font-stretch: 112%; font-size: 14px; letter-spacing: .01em; }
+.st-index { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 1px; }
+.st-index button { background: none; border: 0; padding: 2px 0; font: 500 12px "Archivo", sans-serif; color: rgba(236, 238, 242, .45); cursor: pointer; transition: color .3s, padding-left .3s var(--st-ease); text-align: left; }
+.st-index button:hover { color: var(--st-ink); }
+.st-index button.on { color: var(--st-ink); padding-left: 10px; position: relative; }
+.st-index button.on::before { content: ""; position: absolute; left: 0; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: var(--st-rec); }
+.st-count { font-weight: 800; font-stretch: 112%; font-size: clamp(30px, 4vw, 48px); line-height: 1; font-variant-numeric: tabular-nums; }
+.st-count span { color: var(--st-dim); font-weight: 400; margin: 0 .15em; }
+
+.st-stage { position: relative; min-height: 360px; touch-action: pan-y; cursor: grab; }
+.st-stage:active { cursor: grabbing; }
+.st-sound-hint { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font: 500 11px var(--st-mono); color: var(--st-dim); white-space: nowrap; }
+/* bande courbe vue de l'intérieur (Audrey Chou) */
+.st-cyl { --persp: 900px; --rad: 1150px; position: absolute; inset: 0; perspective: var(--persp); overflow: hidden; }
+.st-cyl-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(.65, 0, .2, 1); }
+.st-intro .st-cyl-ring { transition: none; }
+.st-panel {
+  position: absolute; width: 410px; aspect-ratio: 16 / 10; left: -205px; top: -128px; padding: 0;
+  border-radius: 26px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); background: #000; color: #fff;
+  cursor: pointer; backface-visibility: hidden; transition: filter .8s, border-color .3s, box-shadow .6s;
+}
+.st-panel.on { border-color: rgba(255, 255, 255, .45); box-shadow: 0 0 0 1px rgba(255, 107, 61, .4), 0 40px 90px -30px rgba(255, 107, 61, .55); }
+.st-panel video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.st-panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(115deg, rgba(255, 255, 255, .14), transparent 30%, transparent 75%, rgba(255, 255, 255, .05)); }
+.st-tag {
+  position: absolute; top: 12px; left: 12px; z-index: 2; font: 500 11px var(--st-mono); letter-spacing: .04em;
+  background: rgba(0, 0, 0, .55); padding: 5px 8px; border-radius: 4px; display: flex; gap: 6px; align-items: center;
+}
+.st-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.st-sound { position: absolute; top: 12px; right: 12px; z-index: 2; font: 500 11px var(--st-mono); background: rgba(0, 0, 0, .55); padding: 5px 8px; border-radius: 4px; }
+
+.st-hero-bot { display: flex; justify-content: space-between; align-items: end; gap: 18px; flex-wrap: wrap; position: relative; z-index: 3; }
+.st-works { font-weight: 800; font-stretch: 112%; font-size: clamp(44px, 7vw, 84px); line-height: .9; letter-spacing: -.03em; }
+.st-dune { display: block; background: currentColor; -webkit-mask: var(--m) no-repeat left center / contain; mask: var(--m) no-repeat left center / contain; aspect-ratio: var(--r); }
+.st-cap { display: grid; gap: 8px; margin-top: 14px; color: #fff; }
+.st-cap .st-dune { height: 26px; clip-path: inset(0 100% 0 0); animation: st-type .9s steps(16) .25s forwards; }
+.st-cap .st-dune-sub { height: 13px; animation-delay: .7s; }
+@keyframes st-type { to { clip-path: inset(0 0 0 0); } }
+.st-hero-ctrl { display: grid; gap: 10px; justify-items: end; }
+.st-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.st-chips button, .st-arrows button {
+  font: 500 12px var(--st-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--st-dim);
+  background: rgba(0, 0, 0, .35); border: 1px solid var(--st-line); border-radius: 999px; padding: 9px 14px; cursor: pointer; min-height: 38px;
+  transition: color .25s, border-color .25s, background .25s;
+}
+.st-chips button:hover, .st-arrows button:hover { color: var(--st-ink); border-color: var(--st-dim); }
+.st-chips button[aria-pressed="true"] { color: #14100e; background: var(--st-acc); border-color: var(--st-acc); }
+.st-arrows { display: flex; gap: 8px; }
+.st-arrows button { width: 44px; height: 44px; padding: 0; font-size: 16px; }
+@media (max-width: 760px) {
+  .st-hero { min-height: 520px; padding: 18px; }
+  .st-stage { min-height: 250px; }
+  .st-cyl { --persp: 600px; --rad: 700px; }
+  .st-panel { width: 255px; left: -127px; top: -80px; border-radius: 18px; }
+  .st-hero-ctrl { justify-items: start; } .st-chips { justify-content: flex-start; }
+}
+
+/* ---------- INTRO APRÈS CONNEXION (comme l'intro « 15 works » d'Audrey Chou Studio) ---------- */
+.st-intro {
+  position: fixed; inset: 0; z-index: 200; background: #000; color: #fff; isolation: isolate;
+  display: grid; grid-template-rows: auto 1fr auto; padding: 26px 30px;
+  animation: st-in .6s ease both; transition: opacity .8s, transform .9s cubic-bezier(.7, 0, .2, 1);
+}
+.st-intro.out { opacity: 0; transform: scale(1.08); }
+@keyframes st-in { from { opacity: 0; } }
+.st-intro .st-tech { opacity: .7; }
+.st-intro-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.st-intro .st-index span { font: 500 12px "Archivo", sans-serif; color: rgba(255, 255, 255, .45); transition: color .3s; }
+.st-intro .st-index span.on { color: #fff; }
+.st-intro .st-count { font-size: clamp(34px, 5vw, 56px); }
+.st-intro-stage { position: relative; transition: opacity .4s; }
+.st-intro .st-cyl { --persp: 1000px; }
+.st-intro .st-panel { width: 484px; left: -242px; top: -151px; }
+.st-intro-bot { display: flex; justify-content: space-between; align-items: end; }
+.st-intro .st-works { font-size: clamp(52px, 9vw, 110px); }
+.st-skip { font: 500 13px "Archivo", sans-serif; color: #fff; background: none; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; padding: 10px 18px; min-height: 40px; cursor: pointer; transition: background .25s, color .25s; }
+.st-skip:hover { background: #fff; color: #000; }
+@media (max-width: 760px) { .st-intro { padding: 18px; } .st-intro .st-cyl { --persp: 600px; --rad: 700px; } .st-intro .st-panel { width: 290px; left: -145px; top: -91px; } }
+
+/* ---------- CHIFFRES (inspiré de Druva) ---------- */
+.st-stats {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; padding: 26px;
+  border-radius: 12px; border: 1px solid var(--st-line); position: relative; overflow: hidden;
+  background: linear-gradient(90deg, rgba(255, 107, 61, .16), rgba(194, 70, 143, .14) 50%, rgba(107, 43, 217, .12)), var(--st-panel);
+}
+.st-stats b { display: block; font-weight: 400; font-stretch: 100%; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.st-stats span { color: rgba(236, 238, 242, .75); font-size: 14px; }
+@media (max-width: 760px) { .st-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- CARTES EN VERRE (inspiré de Druva) ---------- */
+html .kv-cards { position: relative; }
+html .kv-cards::before {
+  content: ""; position: absolute; z-index: 0; inset: 10% 20%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 107, 61, .28), transparent 65%); filter: blur(40px);
+}
+html .kv-cards .kv-card, html .kv-shortcut {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015)) !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important; backdrop-filter: blur(14px); border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html *, html *::before, html *::after { animation: none !important; transition: none !important; }
+  html .kv-banner::before { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  .st-cap .st-dune { clip-path: none; }
+  .st-cyl-ring { transition: none; }
+}
+
+/* cartes du choix de type : fond et bord neutres (les anciennes couleurs violettes donnaient du marron) */
+html .wizard-types .wizard-type, html .wizard-formats .wizard-format { background: var(--st-panel) !important; border-color: var(--st-line) !important; }
+html .wizard-types .wizard-type:hover, html .wizard-formats .wizard-format:hover { border-color: rgba(255, 255, 255, .3) !important; }
+html .wizard-formats .wizard-format.selected, html .wizard-types .wizard-type.selected { border-color: var(--st-acc) !important; }
+html .kv-credits { white-space: nowrap; }

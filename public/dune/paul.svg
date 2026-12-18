@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="172" height="72" viewBox="0 0 172 72">
+<path fill="none" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(100%, 100%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 6 66 L 6 26 L 22.800781 26 C 28.984375 26 34 31.015625 34 37.199219 C 34 43.386719 28.984375 48.398438 22.800781 48.398438 L 6 48.398438 M 47.601562 66 L 65.601562 26 L 83.601562 66 M 97.199219 26 L 97.199219 50 C 97.199219 58.835938 104.363281 66 113.199219 66 C 122.035156 66 129.199219 58.835938 129.199219 50 L 129.199219 26 M 142.800781 26 L 142.800781 66 L 166.800781 66 "/>
+</svg>
